@@ -28,6 +28,6 @@ Computer Science undergraduate at the **Free University of Tbilisi** focused on 
 
 ### Find Me Online
 
-- **LinkedIn:** [linkedin.com/in/giorgi-rusishvili-788136395](https://www.linkedin.com/in/giorgi-rusishvili-788136395/)
+- **LinkedIn:** [linkedin.com/in/giorgi-rusishvili](https://www.linkedin.com/in/giorgi-rusishvili)
 - **Codeforces:** [codeforces.com/profile/GioRuso](https://codeforces.com/profile/GioRuso)
 - **LeetCode:** [leetcode.com/u/GioKuna](https://leetcode.com/u/GioKuna/)
