@@ -4,7 +4,7 @@ Computer Science undergraduate at the **Free University of Tbilisi** focused on 
 
 - 🔭 **Currently building:** Full-stack developer analytics tools with Next.js, TypeScript, and PostgreSQL
 - ⚙️ **Core interests:** Back-end architecture, relational databases, systems programming (C/C++), and competitive programming (ICPC)
-- 🏆 **Competitive Programming:** Solving algorithmic problems in C++17 on [Codeforces (`GioRuso`)](https://codeforces.com/profile/GioRuso) and [LeetCode (`GioKuna`)](https://leetcode.com/u/GioKuna/)
+- 🏆 **Competitive Programming:** Solving algorithmic problems in C++ on [Codeforces (`GioRuso`)](https://codeforces.com/profile/GioRuso) and [LeetCode (`GioKuna`)](https://leetcode.com/u/GioKuna/)
 
 ---
 
@@ -12,7 +12,7 @@ Computer Science undergraduate at the **Free University of Tbilisi** focused on 
 
 **Languages**
 ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
-![C++17](https://img.shields.io/badge/C++17-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![C++](https://img.shields.io/badge/C++17-00599C?style=flat-square&logo=cplusplus&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
 
