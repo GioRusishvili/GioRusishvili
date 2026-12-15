@@ -1,33 +1,26 @@
-### Hi, I'm Giorgi 👋
+<a href="https://www.linkedin.com/in/giorgi-rusishvili">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg">
+    <img alt="Hi, I'm Giorgi: a Computer Science undergraduate at the Free University of Tbilisi focused on back-end engineering, databases and algorithms. Stack: C, C++, TypeScript, SQL, Next.js, Prisma, PostgreSQL, SQL Server, Docker, Linux. Currently building a developer analytics platform." src="assets/terminal-light.svg" width="100%">
+  </picture>
+</a>
 
-Computer Science undergraduate at the **Free University of Tbilisi** focused on **back-end engineering**, **databases**, and **algorithmic problem-solving**.
+<a href="https://codeforces.com/profile/GioRuso">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/judge-dark.svg">
+    <img alt="Live competitive programming stats from Codeforces (GioRuso) and LeetCode (GioKuna)" src="assets/judge-light.svg" width="100%">
+  </picture>
+</a>
 
-- 🔭 **Currently building:** Full-stack developer analytics tools with Next.js, TypeScript, and PostgreSQL
-- ⚙️ **Core interests:** Back-end architecture, relational databases, systems programming (C/C++), and competitive programming (ICPC)
-- 🏆 **Competitive Programming:** Solving algorithmic problems in C++ on [Codeforces (`GioRuso`)](https://codeforces.com/profile/GioRuso) and [LeetCode (`GioKuna`)](https://leetcode.com/u/GioKuna/)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dijkstra-dark.svg">
+  <img alt="Dijkstra's algorithm finding the cheapest path across my GitHub contribution graph, where busier days cost less to cross" src="assets/dijkstra-light.svg" width="100%">
+</picture>
 
----
+<p align="center">
+  <a href="https://www.linkedin.com/in/giorgi-rusishvili">LinkedIn</a> ·
+  <a href="https://codeforces.com/profile/GioRuso">Codeforces</a> ·
+  <a href="https://leetcode.com/u/GioKuna/">LeetCode</a>
+</p>
 
-### Tech Stack
-
-**Languages**
-![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
-
-**Back-End, Databases & Tools**
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Microsoft SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-
----
-
-### Find Me Online
-
-- **LinkedIn:** [linkedin.com/in/giorgi-rusishvili](https://www.linkedin.com/in/giorgi-rusishvili)
-- **Codeforces:** [codeforces.com/profile/GioRuso](https://codeforces.com/profile/GioRuso)
-- **LeetCode:** [leetcode.com/u/GioKuna](https://leetcode.com/u/GioKuna/).
+<!-- The SVGs in assets/ are built by scripts/build.py and refreshed daily by .github/workflows/refresh-profile.yml -->
