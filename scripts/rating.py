@@ -37,7 +37,11 @@ def build(theme: str, cf: dict | None) -> str:
         body.append(mono(WIDTH - 22 - len(dtxt) * 8.4, 64, dtxt, 14, "ok" if delta >= 0 else "bad"))
 
         lo = max(0, (min(ratings) - 150) // 100 * 100)
+        # the next rank up is the target: always keep its threshold in view
+        target = next(((start, name) for start, name, *_ in RANKS if start > max(ratings)), None)
         hi = (max(ratings) + 250) // 100 * 100
+        if target:
+            hi = max(hi, target[0] + 200)
         if hi - lo < 600:
             hi = lo + 600
         y = lambda r: BOTTOM - (r - lo) / (hi - lo) * (BOTTOM - TOP)  # noqa: E731
@@ -54,6 +58,14 @@ def build(theme: str, cf: dict | None) -> str:
                 body.append(mono(LEFT - 10 - len(str(start)) * 6.6, y(start) + 4, str(start), 11, "muted"))
                 body.append(f'<line x1="{LEFT}" y1="{y(start):.1f}" x2="{RIGHT}" y2="{y(start):.1f}" '
                             f'stroke="{t["border"]}" stroke-dasharray="3 4"/>')
+
+        if target:
+            ty = y(target[0])
+            tc = rank_colour(target[1], theme)
+            label = f"next: {target[1]} ↑"
+            body.append(f'<line x1="{LEFT}" y1="{ty:.1f}" x2="{RIGHT}" y2="{ty:.1f}" stroke="{tc}" '
+                        f'stroke-width="1.5" stroke-dasharray="6 5" opacity=".8"/>')
+            body.append(mono(RIGHT - 8 - len(label) * 7.2, ty - 7, label, 12, "", f' style="fill:{tc}"'))
 
         n = len(history)
         xs = [LEFT + 20 + (RIGHT - LEFT - 40) * (i / (n - 1) if n > 1 else 0.5) for i in range(n)]
