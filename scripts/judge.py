@@ -61,7 +61,9 @@ def verdict(cf: dict | None, t: dict, y: float) -> tuple[str, float]:
         out.append(f'<g class="fr" style="animation-delay:{clock:.2f}s">'
                    + mono(PAD, y2, [("  ⟳ ", "warn"), (f"Running on test {k}", "warn")], 15) + "</g>")
         clock += frame
-    detail = f'   {sub["time_ms"]} ms   {sub["memory_kb"]} KB'
+    detail = f'   {sub["time_ms"]} ms'
+    if sub.get("memory_kb"):  # Codeforces reports 0 KB for some tiny solutions
+        detail += f'   {sub["memory_kb"]} KB'
     out.append(f'<g class="in" style="animation-delay:{clock:.2f}s">'
                + mono(PAD, y2, [("  ✓ ", "ok"), ("Accepted", "ok b"), (detail, "muted")], 15) + "</g>")
     return "".join(out), clock + 0.3
