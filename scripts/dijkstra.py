@@ -1,6 +1,8 @@
-"""The footer: Dijkstra's algorithm run across the GitHub contribution graph.
+"""Dijkstra's algorithm run across a combined activity graph.
 
-Entering a day costs 5 - activity level, so the shortest path from the
+Each day blends GitHub contributions, Codeforces submissions and LeetCode
+submissions, and is tinted by whichever source was busiest. Entering a day
+costs 5 - activity level, so the shortest path from the
 first day to today prefers busy days. Cells light up in the order Dijkstra
 settles them, then the shortest path draws itself. The whole thing loops.
 """
@@ -9,6 +11,7 @@ from __future__ import annotations
 
 import datetime as dt
 import heapq
+import json
 
 from svgkit import FONT, THEMES, mono, svg_document, window
 
@@ -33,6 +36,37 @@ def empty_year(today: dt.date) -> list[list[dict]]:
             day += dt.timedelta(days=1)
         weeks.append(week)
     return weeks
+
+
+SOURCES = (("gh", "grid", "GitHub"), ("cf", "cf", "Codeforces"), ("lc", "lc", "LeetCode"))
+
+
+def combine(weeks, cf_daily: dict | None, lc_daily: dict | None):
+    """Attach Codeforces/LeetCode counts to each day and recompute its level.
+
+    Levels follow GitHub's idea: quartiles of the non-zero daily totals.
+    """
+    cf_daily, lc_daily = cf_daily or {}, lc_daily or {}
+    days = [d for w in weeks for d in w]
+    for d in days:
+        d["gh"], d["cf"], d["lc"] = d["count"], cf_daily.get(d["date"], 0), lc_daily.get(d["date"], 0)
+        d["total"] = d["gh"] + d["cf"] + d["lc"]
+    if not cf_daily and not lc_daily:
+        return weeks  # GitHub only: keep GitHub's own levels
+    busy = sorted(d["total"] for d in days if d["total"])
+    if busy:
+        q = [busy[min(len(busy) - 1, int(len(busy) * f))] for f in (0.25, 0.5, 0.75)]
+        for d in days:
+            d["level"] = 0 if not d["total"] else 1 + sum(d["total"] > x for x in q)
+    return weeks
+
+
+def dominant(day) -> str:
+    return max(SOURCES, key=lambda s: day.get(s[0], 0))[1] if day.get("total") else "grid"
+
+
+def json_copy(value):
+    return json.loads(json.dumps(value))
 
 
 def solve(weeks):
@@ -70,15 +104,14 @@ def centre(cell):
     return GRID_X + c * PITCH + CELL / 2, GRID_Y + r * PITCH + CELL / 2
 
 
-def build(theme: str, data: dict | None) -> str:
+def build(theme: str, data: dict | None, cf_daily=None, lc_daily=None) -> str:
     t = THEMES[theme]
-    weeks = data["weeks"] if data else empty_year(dt.date.today())
-    total = data["total"] if data else None
+    weeks = combine(json_copy(data["weeks"] if data else empty_year(dt.date.today())), cf_daily, lc_daily)
     cells, dist, path, src, dst = solve(weeks)
     height = GRID_Y + 7 * PITCH + 70
 
     far = max(dist.values()) or 1
-    body = [window(WIDTH, height, t, "dijkstra — contribution graph")]
+    body = [window(WIDTH, height, t, "dijkstra — github + codeforces + leetcode activity")]
     first, last = cells[src]["date"], cells[dst]["date"]
     body.append(mono(22, 62, [("$ ", "pr"), ("./dijkstra ", ""), ("--from ", "muted"), (first, "num"),
                               (" --to ", "muted"), (last, "num"), (" --cost ", "muted"), ('"5 - activity"', "str")], 14))
@@ -96,7 +129,7 @@ def build(theme: str, data: dict | None) -> str:
     rects, overlays = [], []
     for (c, r), day in sorted(cells.items()):
         x, y = GRID_X + c * PITCH, GRID_Y + r * PITCH
-        rects.append(f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2" fill="{t["grid"][day["level"]]}"/>')
+        rects.append(f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2" fill="{t[dominant(day)][day["level"]]}"/>')
         delay = WAVE[0] + dist[(c, r)] / far * (WAVE[1] - WAVE[0])
         overlays.append(f'<rect class="v" style="animation-delay:{delay:.2f}s" x="{x}" y="{y}" '
                         f'width="{CELL}" height="{CELL}" rx="2"/>')
@@ -104,7 +137,6 @@ def build(theme: str, data: dict | None) -> str:
 
     # shortest path
     pts = [centre(p) for p in path]
-    length = sum(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in zip(pts, pts[1:])) or 1
     d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
     body.append(f'<path class="p" d="{d}" pathLength="1000"/>')
     for node, label in ((src, "src"), (dst, "dst")):
@@ -115,11 +147,16 @@ def build(theme: str, data: dict | None) -> str:
     stats = [("settled ", "muted"), (str(len(cells)), "num"), (" nodes", "muted"),
              ("  ·  shortest path ", "muted"), (str(len(path) - 1), "num"), (" steps", "muted"),
              ("  ·  cost ", "muted"), (str(cost), "num")]
-    if total is not None:
-        stats += [("  ·  ", "muted"), (str(total), "num"), (" contributions this year", "muted")]
-    else:
-        stats += [("  ·  contribution data arrives with the first refresh", "muted")]
     body.append(mono(22, height - 22, stats, 13))
+
+    # legend: one swatch and yearly total per source, right-aligned
+    days = [d for w in weeks for d in w]
+    items = [(key, f"{sum(d.get(src, 0) for d in days)} {name}") for src, key, name in SOURCES]
+    x = WIDTH - 22 - sum(len(label) * 7.8 + 32 for _, label in items) + 14
+    for key, label in items:
+        body.append(f'<rect x="{x:.1f}" y="{height - 32}" width="11" height="11" rx="2" fill="{t[key][3]}"/>')
+        body.append(mono(x + 17, height - 22, label, 13, "muted"))
+        x += len(label) * 7.8 + 32
 
     p = lambda s: f"{s / PERIOD * 100:.2f}%"  # noqa: E731  (seconds -> keyframe %)
     style = (
@@ -138,12 +175,12 @@ def build(theme: str, data: dict | None) -> str:
         f".end{{fill:{t['path']};stroke:{t['bg']};stroke-width:2}}"
         "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
     )
-    desc = (f"Dijkstra's shortest path across the contribution graph from {first} to {last}: "
+    desc = (f"Dijkstra's shortest path across my combined GitHub, Codeforces and LeetCode activity from {first} to {last}: "
             f"{len(path) - 1} steps, total cost {cost}.")
-    return svg_document(WIDTH, height, "Dijkstra on my contribution graph", desc, style, "".join(body))
+    return svg_document(WIDTH, height, "Dijkstra on my activity graph", desc, style, "".join(body))
 
 
-def main(out_dir: str, data) -> None:
+def main(out_dir: str, data, cf_daily=None, lc_daily=None) -> None:
     for theme in THEMES:
         with open(f"{out_dir}/dijkstra-{theme}.svg", "w", encoding="utf-8") as f:
-            f.write(build(theme, data))
+            f.write(build(theme, data, cf_daily, lc_daily))

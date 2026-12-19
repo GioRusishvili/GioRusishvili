@@ -48,6 +48,10 @@ def _cached(name: str, fetch):
             return None
 
 
+def _utc_date(ts: int) -> str:
+    return dt.datetime.fromtimestamp(ts, dt.timezone.utc).date().isoformat()
+
+
 # --- Codeforces -------------------------------------------------------------
 
 def _codeforces():
@@ -57,6 +61,13 @@ def _codeforces():
     accepted = [s for s in subs if s.get("verdict") == "OK"]
     solved = {(s["problem"].get("contestId"), s["problem"].get("index")) for s in accepted}
     last = accepted[0] if accepted else None  # the API lists newest first
+    history = _request(f"{base}/user.rating?handle={CODEFORCES_HANDLE}")["result"]
+    cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=400)).timestamp()
+    daily: dict[str, int] = {}
+    for s in subs:
+        if s["creationTimeSeconds"] >= cutoff:
+            day = _utc_date(s["creationTimeSeconds"])
+            daily[day] = daily.get(day, 0) + 1
     return {
         "handle": info["handle"],
         "rating": info.get("rating"),
@@ -73,6 +84,12 @@ def _codeforces():
             "time_ms": last.get("timeConsumedMillis", 0),
             "memory_kb": last.get("memoryConsumedBytes", 0) // 1024,
         },
+        "history": [
+            {"contest": h["contestName"], "date": _utc_date(h["ratingUpdateTimeSeconds"]),
+             "old": h["oldRating"], "rating": h["newRating"], "rank": h["rank"]}
+            for h in history
+        ],
+        "daily": dict(sorted(daily.items())),
     }
 
 
@@ -109,6 +126,29 @@ def _leetcode():
 
 def leetcode():
     return _cached("leetcode", _leetcode)
+
+
+def _leetcode_calendar():
+    """Submissions per day over this year and last, as {"YYYY-MM-DD": count}."""
+    year = dt.date.today().year
+    query = ("query($u: String!) { matchedUser(username: $u) {"
+             f" this: userCalendar(year: {year}) {{ submissionCalendar }}"
+             f" last: userCalendar(year: {year - 1}) {{ submissionCalendar }} }} }}")
+    user = _request(
+        "https://leetcode.com/graphql",
+        {"query": query, "variables": {"u": LEETCODE_USER}},
+        {"Referer": "https://leetcode.com"},
+    )["data"]["matchedUser"]
+    daily: dict[str, int] = {}
+    for key in ("last", "this"):
+        for ts, count in json.loads((user.get(key) or {}).get("submissionCalendar") or "{}").items():
+            day = _utc_date(int(ts))
+            daily[day] = daily.get(day, 0) + int(count)
+    return dict(sorted(daily.items()))
+
+
+def leetcode_calendar():
+    return _cached("leetcode_calendar", _leetcode_calendar)
 
 
 # --- GitHub contributions ----------------------------------------------------
@@ -166,10 +206,21 @@ def sample():
             week.append({"date": day.isoformat(), "count": level * 3, "level": level})
             day += dt.timedelta(days=1)
         weeks.append(week)
+    days = [d["date"] for w in weeks for d in w]
+    cf_daily = {d: rng.randint(1, 6) for d in days if rng.random() < 0.18}
+    lc_daily = {d: rng.randint(1, 4) for d in days if rng.random() < 0.25}
+    history, rating = [], 0
+    for i, delta in enumerate([380, 320, 190, 120, -60, 90, 140, -40, 85, 120, 60, -35, 110]):
+        old, rating = rating, rating + delta
+        day = (today - dt.timedelta(days=360 - i * 27)).isoformat()
+        history.append({"contest": f"Codeforces Round {880 + i * 9} (Div. {3 if i % 3 else 2})",
+                        "date": day, "old": old, "rating": rating, "rank": 4000 - i * 150})
     return {
+        "leetcode_calendar": lc_daily,
         "codeforces": {
-            "handle": "GioRuso", "rating": 1487, "max_rating": 1532, "rank": "specialist",
-            "max_rank": "specialist", "solved": 318,
+            "history": history, "daily": cf_daily,
+            "handle": "GioRuso", "rating": 1480, "max_rating": 1480, "rank": "pupil",
+            "max_rank": "pupil", "solved": 318,
             "last_accepted": {"id": 299112233, "problem": "2049D", "name": "Shift + Esc",
                               "language": "C++20 (GCC 13-64)", "tests": 47, "time_ms": 140, "memory_kb": 3900},
         },
