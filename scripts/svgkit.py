@@ -32,8 +32,10 @@ THEMES = {
         "warn": "#d29922",
         "cursor": "#c9d1d9",
         "grid": ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
-        "visit": "#1f6feb",
-        "flash": "#79c0ff",
+        "cf": ["#161b22", "#0c2d6b", "#1158c7", "#388bfd", "#79c0ff"],
+        "lc": ["#161b22", "#4b2900", "#9e6a03", "#d29922", "#e3b341"],
+        "visit": "#8957e5",
+        "flash": "#d2a8ff",
         "path": "#ffa657",
     },
     "light": {
@@ -54,8 +56,10 @@ THEMES = {
         "warn": "#9a6700",
         "cursor": "#1f2328",
         "grid": ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
-        "visit": "#54aeff",
-        "flash": "#0969da",
+        "cf": ["#ebedf0", "#b6e3ff", "#54aeff", "#0969da", "#0a3069"],
+        "lc": ["#ebedf0", "#fff1b8", "#f2cc60", "#d4a72c", "#9a6700"],
+        "visit": "#c297ff",
+        "flash": "#8250df",
         "path": "#bc4c00",
     },
 }
@@ -110,3 +114,13 @@ def window(width: int, height: int, t: dict, title: str, size: float = 12) -> st
         f'<circle cx="60" cy="18" r="6" fill="#28c840"/>'
         + mono((width - tw) / 2, 22, title, size, "muted")
     )
+
+
+def keyframes(name: str, period: float, stops) -> str:
+    """@keyframes from (seconds, css) stops; times become percentages of period."""
+    merged: dict[float, list[str]] = {}
+    for sec, css in stops:
+        pct = round(min(max(sec / period, 0), 1) * 100, 2)
+        merged.setdefault(pct, []).append(css)
+    body = "".join(f"{pct}%{{{';'.join(css)}}}" for pct, css in sorted(merged.items()))
+    return f"@keyframes {name}{{{body}}}"

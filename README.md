@@ -12,9 +12,21 @@
   </picture>
 </a>
 
+<a href="https://codeforces.com/profile/GioRuso">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/rating-dark.svg">
+    <img alt="My Codeforces rating history, drawn over the rank colour bands" src="assets/rating-light.svg" width="100%">
+  </picture>
+</a>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dijkstra-dark.svg">
-  <img alt="Dijkstra's algorithm finding the cheapest path across my GitHub contribution graph, where busier days cost less to cross" src="assets/dijkstra-light.svg" width="100%">
+  <img alt="Dijkstra's algorithm finding the cheapest path across my combined GitHub, Codeforces and LeetCode activity, where busier days cost less to cross" src="assets/dijkstra-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/algo-dark.svg">
+  <img alt="Algorithm of the day: a different animated algorithm every day" src="assets/algo-light.svg" width="100%">
 </picture>
 
 <p align="center">

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import math
 
-from svgkit import FONT, THEMES, esc, mono, svg_document, window
+from svgkit import FONT, THEMES, mono, svg_document, window
 
 WIDTH, HEIGHT = 900, 330
 PAD = 22
@@ -44,14 +44,14 @@ def verdict(cf: dict | None, t: dict, y: float) -> tuple[str, float]:
     sub = (cf or {}).get("last_accepted")
     out = []
     if not sub:
-        out.append(f'<g class="in" style="animation-delay:.3s">'
+        out.append('<g class="in" style="animation-delay:.3s">'
                    + mono(PAD, y, [("$ ", "pr"), ("judge --status", ""), ("   waiting for the first data refresh…", "muted")], 15)
                    + "</g>")
         return "".join(out), 1.0
 
     head = [("$ ", "pr"), ("submit ", ""), (sub["problem"], "id"), (f' — {sub["name"]}', "")]
     lang = f'{sub["language"]}  #{sub["id"]}'
-    out.append(f'<g class="in" style="animation-delay:.3s">' + mono(PAD, y, head, 15)
+    out.append('<g class="in" style="animation-delay:.3s">' + mono(PAD, y, head, 15)
                + mono(WIDTH - PAD - len(lang) * 9, y, lang, 15, "muted") + "</g>")
 
     y2 = y + 28

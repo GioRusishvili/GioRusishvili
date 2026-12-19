@@ -11,8 +11,10 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 
+import algo  # noqa: E402
 import dijkstra  # noqa: E402
 import judge  # noqa: E402
+import rating  # noqa: E402
 import sources  # noqa: E402
 import terminal  # noqa: E402
 
@@ -27,12 +29,16 @@ def main() -> None:
     if sample:
         data = sources.sample()
         cf, lc, contrib = data["codeforces"], data["leetcode"], data["contributions"]
+        lc_daily = data["leetcode_calendar"]
     else:
         cf, lc, contrib = sources.codeforces(), sources.leetcode(), sources.contributions()
+        lc_daily = sources.leetcode_calendar()
 
     terminal.main(out)
     judge.main(out, cf, lc)
-    dijkstra.main(out, contrib)
+    rating.main(out, cf)
+    dijkstra.main(out, contrib, (cf or {}).get("daily"), lc_daily)
+    algo.main(out)
     print(f"wrote SVGs to {os.path.abspath(out)}")
 
 
