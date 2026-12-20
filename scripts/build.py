@@ -28,12 +28,12 @@ def main() -> None:
     if sample:
         data = sources.sample()
         cf, lc, contrib = data["codeforces"], data["leetcode"], data["contributions"]
-        lc_daily = data["leetcode_calendar"]
+        lc_daily, commits = data["leetcode_calendar"], data["commits"]
     else:
         cf, lc, contrib = sources.codeforces(), sources.leetcode(), sources.contributions()
-        lc_daily = sources.leetcode_calendar()
+        lc_daily, commits = sources.leetcode_calendar(), sources.commits()
 
-    terminal.main(out)
+    terminal.main(out, cf, lc, commits)
     judge.main(out, cf, lc)
     rating.main(out, cf)
     dijkstra.main(out, contrib, (cf or {}).get("daily"), lc_daily)
