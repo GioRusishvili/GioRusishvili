@@ -11,11 +11,11 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 
+import character  # noqa: E402
 import dijkstra  # noqa: E402
 import judge  # noqa: E402
 import rating  # noqa: E402
 import sources  # noqa: E402
-import terminal  # noqa: E402
 
 
 def main() -> None:
@@ -33,7 +33,7 @@ def main() -> None:
         cf, lc, contrib = sources.codeforces(), sources.leetcode(), sources.contributions()
         lc_daily, commits = sources.leetcode_calendar(), sources.commits()
 
-    terminal.main(out, cf, lc, commits)
+    character.main(out, cf, lc, contrib, commits)
     judge.main(out, cf, lc)
     rating.main(out, cf)
     dijkstra.main(out, contrib, (cf or {}).get("daily"), lc_daily)

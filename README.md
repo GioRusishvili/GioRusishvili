@@ -1,7 +1,7 @@
 <a href="https://www.linkedin.com/in/giorgi-rusishvili">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg">
-    <img alt="Hi, I'm Giorgi: a Computer Science undergraduate at the Free University of Tbilisi focused on back-end engineering, databases and algorithms. Stack: C, C++, TypeScript, SQL, Next.js, Prisma, PostgreSQL, SQL Server, Docker, Linux. Currently building a developer analytics platform." src="assets/terminal-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/character-dark.svg">
+    <img alt="Giorgi's character sheet. Hi, I'm Giorgi: a Computer Science undergraduate at the Free University of Tbilisi focused on back-end engineering, databases and algorithms. Stack: C, C++, TypeScript, SQL, Next.js, Prisma, PostgreSQL, SQL Server, Docker, Linux. Currently building a developer analytics platform." src="assets/character-light.svg" width="100%">
   </picture>
 </a>
 
