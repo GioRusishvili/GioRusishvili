@@ -115,12 +115,3 @@ def window(width: int, height: int, t: dict, title: str, size: float = 12) -> st
         + mono((width - tw) / 2, 22, title, size, "muted")
     )
 
-
-def keyframes(name: str, period: float, stops) -> str:
-    """@keyframes from (seconds, css) stops; times become percentages of period."""
-    merged: dict[float, list[str]] = {}
-    for sec, css in stops:
-        pct = round(min(max(sec / period, 0), 1) * 100, 2)
-        merged.setdefault(pct, []).append(css)
-    body = "".join(f"{pct}%{{{';'.join(css)}}}" for pct, css in sorted(merged.items()))
-    return f"@keyframes {name}{{{body}}}"
