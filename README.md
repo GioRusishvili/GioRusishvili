@@ -24,11 +24,6 @@
   <img alt="Dijkstra's algorithm finding the cheapest path across my combined GitHub, Codeforces and LeetCode activity, where busier days cost less to cross" src="assets/dijkstra-light.svg" width="100%">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/algo-dark.svg">
-  <img alt="Algorithm of the day: a different animated algorithm every day" src="assets/algo-light.svg" width="100%">
-</picture>
-
 <p align="center">
   <a href="https://www.linkedin.com/in/giorgi-rusishvili">LinkedIn</a> ·
   <a href="https://codeforces.com/profile/GioRuso">Codeforces</a> ·
