@@ -190,6 +190,42 @@ def contributions():
     return _cached("contributions", _contributions)
 
 
+# --- Recent commits, for the terminal's LISTEN notifications ----------------
+
+def _commit_title(message: str) -> str | None:
+    """A one-line title; for a PR merge, the PR's title from the merge body."""
+    lines = [ln.strip() for ln in message.splitlines() if ln.strip()]
+    if not lines:
+        return None
+    if lines[0].startswith("Merge pull request"):
+        return lines[1] if len(lines) > 1 else None
+    if lines[0].startswith("Merge ") or lines[0] == "Refresh profile stats":
+        return None
+    return lines[0]
+
+
+def _commits():
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    auth = {"Authorization": f"bearer {token}"} if token else {}
+    api = "https://api.github.com"
+    repos = _request(f"{api}/users/{GITHUB_USER}/repos?sort=pushed&per_page=6&type=owner", headers=auth)
+    found = []
+    for repo in repos:
+        if repo.get("fork"):
+            continue
+        commits = _request(f"{api}/repos/{repo['full_name']}/commits?author={GITHUB_USER}&per_page=6", headers=auth)
+        for c in commits:
+            title = _commit_title(c["commit"]["message"])
+            if title:
+                found.append({"repo": repo["name"], "message": title, "date": c["commit"]["author"]["date"]})
+    found.sort(key=lambda c: c["date"], reverse=True)
+    return found[:3]
+
+
+def commits():
+    return _cached("commits", _commits)
+
+
 # --- Sample data, for previews only (never committed) ------------------------
 
 def sample():
@@ -216,6 +252,10 @@ def sample():
         history.append({"contest": f"Codeforces Round {880 + i * 9} (Div. {3 if i % 3 else 2})",
                         "date": day, "old": old, "rating": rating, "rank": 4000 - i * 150})
     return {
+        "commits": [
+            {"repo": "dev-analytics", "message": "add Redis cache for repo stats", "date": "2026-12-14T18:02:11Z"},
+            {"repo": "GioRusishvili", "message": "Add rating chart and combined activity graph", "date": "2026-12-13T21:40:00Z"},
+        ],
         "leetcode_calendar": lc_daily,
         "codeforces": {
             "history": history, "daily": cf_daily,
