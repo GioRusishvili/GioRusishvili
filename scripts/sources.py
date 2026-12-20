@@ -190,7 +190,7 @@ def contributions():
     return _cached("contributions", _contributions)
 
 
-# --- Recent commits, for the terminal's LISTEN notifications ----------------
+# --- Recent commits, for the character sheet's quest log --------------------
 
 def _commit_title(message: str) -> str | None:
     """A one-line title; for a PR merge, the PR's title from the merge body."""

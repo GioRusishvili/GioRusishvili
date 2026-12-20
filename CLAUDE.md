@@ -6,7 +6,7 @@ This repo is Giorgi's GitHub profile page (`GioRusishvili/GioRusishvili`). The R
 
 | Section | Script | Output | What it shows |
 |---|---|---|---|
-| psql terminal | `scripts/terminal.py` | `assets/terminal-*.svg` | A typed psql session: `\d giorgii` (a typo and its error), `\d giorgi` (Giorgi as a table schema), a `GROUP BY ROLLUP` query with live solved counts, then `LISTEN commits;` with Giorgi's 2 latest commits as async notifications |
+| Character sheet | `scripts/character.py` | `assets/character-*.svg` | An RPG character sheet. A "PRESS START" screen, then a pixel-art portrait, name, class and a level where 1 solved problem (Codeforces + LeetCode) = 1 XP and level = floor(sqrt(XP)); the XP bar overflows into a LEVEL UP. Then STR/INT/DEX/STA stat bars (Codeforces solved, LeetCode solved, Codeforces rating, GitHub contributions) fill towards the next milestone, the inventory (languages, databases, tools) pops in, and the quest log types the main quest and the 2 latest commits |
 | Judge card | `scripts/judge.py` | `assets/judge-*.svg` | Replays the latest accepted Codeforces submission ("Running on test N" → Accepted), then Codeforces rating and rank and LeetCode Easy/Medium/Hard bars |
 | Rating chart | `scripts/rating.py` | `assets/rating-*.svg` | Codeforces rating history over the rank colour bands, with a dashed target line at the next rank |
 | Dijkstra graph | `scripts/dijkstra.py` | `assets/dijkstra-*.svg` | Combined GitHub + Codeforces + LeetCode activity calendar, each day tinted by its busiest source; Dijkstra (cost = 5 − activity level) runs from a year ago to today and draws the shortest path, on a loop |
@@ -18,7 +18,7 @@ This repo is Giorgi's GitHub profile page (`GioRusishvili/GioRusishvili`). The R
 - `scripts/sources.py` fetches the data: Codeforces (`user.info`, `user.status`, `user.rating`), LeetCode GraphQL (solved counts and a separate submission calendar), GitHub GraphQL (the contribution calendar) and GitHub REST (recent commits).
 - Each source is cached in `data/<name>.json`. If a fetch fails, the last good copy is used, so the README never shows broken numbers. If there's no cache yet, every section has an empty "waiting for data" state.
 - `scripts/build.py` runs everything. `python scripts/build.py --sample <dir>` writes the SVGs with made-up data to `<dir>`; use it to preview a design without touching `assets/`.
-- `scripts/svgkit.py` holds the shared pieces: the colour themes (`THEMES`), the window frame, and `mono()` for monospace text.
+- `scripts/svgkit.py` holds the shared pieces: the colour themes (`THEMES`), the window frame, and `mono()` for monospace text. `character.py` also has a 5x7 bitmap font (`pixel_text()`) for its headings and numbers, drawn as rectangles so it looks the same everywhere.
 - `.github/workflows/refresh-profile.yml` runs daily (03:17 UTC), on manual dispatch, and on pushes to `main` that change `scripts/` or the workflow. It commits the regenerated `assets/` and `data/` as github-actions[bot] ("Refresh profile stats"). The optional `PROFILE_TOKEN` secret would add private contributions.
 - Handles: Codeforces `GioRuso`, LeetCode `GioKuna`, GitHub `GioRusishvili`. They can be overridden with the `CODEFORCES_HANDLE`, `LEETCODE_USER` and `GITHUB_USER` environment variables.
 
@@ -42,7 +42,7 @@ GitHub shows README images through an `<img>`, so:
 ## Decisions so far
 
 - An "algorithm of the day" section (quicksort, BFS, binary search, sieve, Kruskal) was built and then removed because Giorgi didn't like it. Don't bring it back unless Giorgi asks.
-- The old static badge rows and intro text were replaced by the terminal; the `\d giorgi` schema now carries that information.
-- Commit notifications skip bot refresh commits and use the pull request's title for merge commits. Only public repos can be read.
+- The old static badge rows and intro text were replaced by a psql terminal card (`\d giorgi` as a table schema, `LISTEN commits`), and that terminal was then replaced by the RPG character sheet, which now carries the same information. The terminal is in the git history (`scripts/terminal.py`).
+- The quest log's commits skip bot refresh commits and use the pull request's title for merge commits. Only public repos can be read.
 - The judge card leaves out the memory figure when Codeforces reports 0 KB.
 - Ideas raised but not built: a problem-tag skill chart, a milestones "migrations log", a next-contest line, `EXPLAIN ANALYZE` of the week, an `ssh` login banner, collapsible `<details>` sections.
