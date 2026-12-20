@@ -4,15 +4,15 @@
  "max_rating": 982,
  "rank": "newbie",
  "max_rank": "newbie",
- "solved": 65,
+ "solved": 66,
  "last_accepted": {
-  "id": 401710535,
-  "problem": "467A",
-  "name": "George and Accommodation",
+  "id": 402959536,
+  "problem": "1468M",
+  "name": "Similar Sets",
   "language": "C++17 (GCC 7-32)",
-  "tests": 27,
-  "time_ms": 31,
-  "memory_kb": 0
+  "tests": 250,
+  "time_ms": 718,
+  "memory_kb": 7500
  },
  "history": [
   {
@@ -82,6 +82,7 @@
   "2026-12-04": 2,
   "2026-12-06": 1,
   "2026-12-09": 2,
-  "2026-12-11": 1
+  "2026-12-11": 1,
+  "2026-12-20": 1
  }
 }
