@@ -1,17 +1,17 @@
 [
  {
+  "repo": "codeforces-solutions",
+  "message": "Update pushed.json",
+  "date": "2026-12-20T17:40:18Z"
+ },
+ {
+  "repo": "codeforces-solutions",
+  "message": "Add 1 accepted solutions",
+  "date": "2026-12-20T17:40:15Z"
+ },
+ {
   "repo": "GioRusishvili",
   "message": "Replace the psql terminal with an RPG character sheet",
   "date": "2026-12-20T17:32:46Z"
- },
- {
-  "repo": "GioRusishvili",
-  "message": "Add CLAUDE.md for future sessions",
-  "date": "2026-12-20T17:16:19Z"
- },
- {
-  "repo": "GioRusishvili",
-  "message": "Terminal: \\d giorgi, live solved counts and LISTEN commits",
-  "date": "2026-12-20T16:50:26Z"
  }
 ]
