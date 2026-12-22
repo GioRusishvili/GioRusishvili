@@ -1,17 +1,17 @@
 [
  {
-  "repo": "codeforces-solutions",
-  "message": "Update pushed.json",
-  "date": "2026-12-20T17:40:18Z"
+  "repo": "GioRusishvili.github.io",
+  "message": "Clean up the interface",
+  "date": "2026-12-21T22:04:38Z"
  },
  {
-  "repo": "codeforces-solutions",
-  "message": "Add 1 accepted solutions",
-  "date": "2026-12-20T17:40:15Z"
+  "repo": "shell-and-plunder",
+  "message": "Mark version 0.1.0 and explain how to play in the README",
+  "date": "2026-12-21T21:34:50Z"
  },
  {
-  "repo": "GioRusishvili",
-  "message": "Replace the psql terminal with an RPG character sheet",
-  "date": "2026-12-20T17:32:46Z"
+  "repo": "shell-and-plunder",
+  "message": "Add pause menu, game over screen and restart",
+  "date": "2026-12-21T21:34:49Z"
  }
 ]
