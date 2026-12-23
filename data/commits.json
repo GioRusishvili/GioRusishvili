@@ -1,17 +1,17 @@
 [
  {
-  "repo": "GioRusishvili.github.io",
-  "message": "Clean up the interface",
-  "date": "2026-12-21T22:04:38Z"
+  "repo": "shell-and-plunder",
+  "message": "Add the step 34 devlog entry",
+  "date": "2026-12-22T19:08:49Z"
  },
  {
   "repo": "shell-and-plunder",
-  "message": "Mark version 0.1.0 and explain how to play in the README",
-  "date": "2026-12-21T21:34:50Z"
+  "message": "Set the version to 0.5.0 and describe the new moves in the README",
+  "date": "2026-12-22T19:08:49Z"
  },
  {
   "repo": "shell-and-plunder",
-  "message": "Add pause menu, game over screen and restart",
-  "date": "2026-12-21T21:34:49Z"
+  "message": "Let seagulls aim along the curve a ship is sailing",
+  "date": "2026-12-22T18:58:50Z"
  }
 ]
