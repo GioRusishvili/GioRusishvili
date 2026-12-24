@@ -1,17 +1,17 @@
 [
  {
   "repo": "shell-and-plunder",
-  "message": "Add the step 34 devlog entry",
-  "date": "2026-12-22T19:08:49Z"
+  "message": "Describe the harder opponents in the README and add the step 45 devlog entry",
+  "date": "2026-12-24T09:26:13Z"
  },
  {
   "repo": "shell-and-plunder",
-  "message": "Set the version to 0.5.0 and describe the new moves in the README",
-  "date": "2026-12-22T19:08:49Z"
+  "message": "Start the waves later for famous ships and make later waves tougher",
+  "date": "2026-12-24T09:26:13Z"
  },
  {
   "repo": "shell-and-plunder",
-  "message": "Let seagulls aim along the curve a ship is sailing",
-  "date": "2026-12-22T18:58:50Z"
+  "message": "Add a crab ship that rams and one that lobs bombs",
+  "date": "2026-12-24T09:26:13Z"
  }
 ]
