@@ -1,5 +1,10 @@
 [
  {
+  "repo": "GioRusishvili",
+  "message": "Update README.md",
+  "date": "2026-12-25T20:00:26Z"
+ },
+ {
   "repo": "shell-and-plunder",
   "message": "Set the version to 0.8.0 and add the balance measurements to the devlog",
   "date": "2026-12-24T20:17:52Z"
@@ -8,10 +13,5 @@
   "repo": "shell-and-plunder",
   "message": "Name the best partner on two of the find cards",
   "date": "2026-12-24T20:17:51Z"
- },
- {
-  "repo": "shell-and-plunder",
-  "message": "Describe the frog captain and correct the bot measurements of step 50",
-  "date": "2026-12-24T19:29:01Z"
  }
 ]
